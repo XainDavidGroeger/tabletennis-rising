@@ -273,7 +273,7 @@ p { margin: 0 0 1em; }
 .feature img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 4px solid var(--edge); }
 .feature__body { padding: 20px 24px 24px; }
 .feature h3 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
-.feature h3 .icon {
+.feature h3 .icon, .multi__card h3 .icon {
   flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
   background: var(--gold); border: 3px solid var(--edge); font: 900 16px/1 var(--body); color: var(--edge); font-style: normal;
 }
@@ -625,3 +625,18 @@ html[lang="en"] .faq .ai summary::before { content: "AI"; }
   .club__badges { grid-column: 1 / -1; }
   .club h3 { font-size: 17px; }
 }
+
+/* Startseite: Zusammen spielen (WLAN-Duell + Online-Rangliste) */
+.multi { display: grid; gap: 26px; grid-template-columns: repeat(2, 1fr); }
+.multi__card { position: relative; padding: 26px 24px 24px; display: flex; flex-direction: column; }
+.multi__card h3 { font-size: 24px; display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.multi__card p { margin: 0; color: var(--soft); }
+.multi__card p strong { color: var(--ink); }
+.multi__tag {
+  position: absolute; top: -16px; left: 22px;
+  padding: 1px 12px; background: var(--coral); border: 2px solid var(--edge); transform: skewX(-14deg);
+  font: italic 800 13px/1.5 var(--head); color: var(--white);
+}
+.multi__btn { align-self: flex-start; margin-top: auto; }
+.multi__card .chips { margin-bottom: 18px; }
+@media (max-width: 760px) { .multi { grid-template-columns: 1fr; } .multi__btn { align-self: stretch; text-align: center; } }
