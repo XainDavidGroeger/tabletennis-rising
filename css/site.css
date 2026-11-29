@@ -598,17 +598,8 @@ html[lang="en"] .faq .ai summary::before { content: "AI"; }
 .club__open { color: #3E7F2A; }
 .club__open.is-ask { color: var(--coral); }
 .club__badges { font-size: 20px; letter-spacing: 2px; }
-.crest {
-  --c1: var(--teal); --c2: var(--paper);
-  width: 52px; height: 58px; display: grid; place-items: center; font-size: 24px; line-height: 1;
-  background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%); border: 3px solid var(--edge);
-  border-radius: 6px 6px 50% 50% / 6px 6px 60% 60%; box-shadow: 2px 3px 0 var(--shade);
-}
-.crest span { filter: drop-shadow(0 1px 0 var(--white)); }
-.crest--rund { border-radius: 50%; height: 52px; }
-.crest--raute { transform: rotate(45deg) scale(.82); border-radius: 8px; height: 52px; }
-.crest--raute span { transform: rotate(-45deg); }
-.crest--wimpel { border-radius: 4px; clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%); border-width: 0; box-shadow: none; }
+.crest { width: 56px; height: 56px; display: block; filter: drop-shadow(2px 3px 0 var(--shade)); }
+.crest--small { width: 26px; height: 26px; flex: none; filter: none; }
 /* Vereinsliga-Tabellen */
 .rk-tables { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .ltable { padding: 16px; }
@@ -619,6 +610,7 @@ html[lang="en"] .faq .ai summary::before { content: "AI"; }
 .ltable td, .ltable th { padding: 6px 4px; border-bottom: 2px dashed var(--faint); vertical-align: middle; }
 .ltable tr:last-child td { border-bottom: 0; }
 .ltable td:nth-child(n+3), .ltable th:nth-child(n+3) { text-align: right; white-space: nowrap; }
+.ltable__team { display: flex; align-items: center; gap: 8px; }
 .ltable td small { display: block; color: var(--soft); font-size: 12px; }
 .ltable tr.is-up td { background: rgba(111, 174, 78, .14); }
 .ltable tr.is-down td { background: rgba(240, 113, 90, .12); }

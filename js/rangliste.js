@@ -42,13 +42,14 @@
   };
   const LABELS = en ? {
     anfaenger: "Beginners welcome", ehrgeizig: "Ambitious", feierabend: "After-work", jeden_abend: "Every evening", wochenende: "Weekends only",
-    familie: "Family club", senioren: "Senior power", jugend: "Youth", spass: "Fun first", aufstieg: "Going up", englisch: "English", deutsch: "German",
+    familie: "Family club", senioren: "Senior power", jugend: "Youth", spass: "Fun first", aufstieg: "Going up", doppel: "Doubles fans", englisch: "English", deutsch: "German",
   } : {
     anfaenger: "Anfänger willkommen", ehrgeizig: "Ehrgeizig", feierabend: "Feierabendrunde", jeden_abend: "Jeden Abend da", wochenende: "Nur am Wochenende",
-    familie: "Familienverein", senioren: "Senioren-Power", jugend: "Jugend", spass: "Spaß zuerst", aufstieg: "Aufstieg geplant", englisch: "Englisch", deutsch: "Deutsch",
+    familie: "Familienverein", senioren: "Senioren-Power", jugend: "Jugend", spass: "Spaß zuerst", aufstieg: "Aufstieg geplant", doppel: "Doppel-Fans", englisch: "Englisch", deutsch: "Deutsch",
   };
-  const BADGES = { gruendung: "🎂", aufstieg: "⬆️", staffelsieger: "🏆", ungeschlagen: "🛡️", volle_halle: "🏟️", bundesliga: "⭐" };
-  const SYMBOLS = { schlaeger: "🏓", ball: "⚪", netz: "🥅", krone: "👑", blitz: "⚡", eule: "🦉", stern: "⭐", flamme: "🔥" };
+  const BADGES = en ? { aufstieg: ["⬆️", "Promoted"], meister: ["🏆", "Group winner"], bundesliga: ["⭐", "Reached Bundesliga"] }
+    : { aufstieg: ["⬆️", "Aufgestiegen"], meister: ["🏆", "Staffelsieger"], bundesliga: ["⭐", "Bundesliga erreicht"] };
+  const REGIONS = en ? { eu: "Europe", am: "Americas", na: "Americas", as: "Asia" } : { eu: "Europa", am: "Amerika", na: "Amerika", as: "Asien" };
   // Fallbacks, falls der Server die Leitern nicht mitschickt (Stand 28./29.11.2026).
   const LEAGUES = [
     { id: "kreisliga", min: 0, name: "Kreisliga" }, { id: "bezirksliga", min: 1050, name: "Bezirksliga" },
@@ -92,7 +93,7 @@
     const clubs = d.clubs ? list(d.clubs).filter((c) => c && c.name).map((c, i) => ({
       rank: num(c.rank) || i + 1, tag: String(c.tag || "").slice(0, 5), name: String(c.name).slice(0, 48),
       members: num(c.members), max: num(c.max_members) || 30, region: String(c.region || ""), open: c.open !== false,
-      labels: list(c.labels).slice(0, 3), league: findLeague(c.league, clubLeagues) || null, type: c.team_type === "2er" ? "2er" : "4er",
+      labels: list(c.labels).slice(0, 3), league: findLeague(c.league, clubLeagues) || (c.league_name ? { id: c.league, name: c.league_name } : null), type: c.team_type === "2er" ? "2er" : "4er",
       founded: num(c.founded), crest: c.crest || {}, badges: list(c.badges),
     })).sort((a, b) => a.rank - b.rank) : null;
     const tables = d.club_tables && typeof d.club_tables === "object" ? d.club_tables : null;
@@ -110,11 +111,55 @@
     return `<span class="lg lg--${Math.min(tier, 6)}" title="${esc(l.name)}${hint}"><span>${esc(l.name)}</span></span>`;
   }
   const tag = (t, title) => (t ? `<span class="rk-tag" title="${esc(title || "")}">[${esc(t)}]</span>` : "");
-  function crest(c, size = "") {
-    const cr = c.crest || {};
-    const shape = ["schild", "rund", "raute", "wimpel"].includes(cr.shape) ? cr.shape : "schild";
-    return `<span class="crest crest--${shape}${size}" style="--c1:${color(cr.c1, "#4FA6BF")};--c2:${color(cr.c2, "#FFF4DE")}" aria-hidden="true">`
-      + `<span>${SYMBOLS[cr.symbol] || esc(String(c.tag || "?").slice(0, 1))}</span></span>`;
+  // Wappen wie im Spiel (scripts/verein_wappen.gd): Form in c1, Schrägband unten in c2, Symbol hell/dunkel je nach c1.
+  const pt = (xy, r = 48, dy = 0) => xy.map(([x, y]) => `${(x * r).toFixed(1)},${(y * r + dy).toFixed(1)}`).join(" ");
+  const ring = (n, rr, rot) => Array.from({ length: n }, (_, i) => [Math.cos(rot + (Math.PI * 2 * i) / n) * rr, Math.sin(rot + (Math.PI * 2 * i) / n) * rr]);
+  const SHAPES = {
+    schild: '<path d="M-40.8 -43.2H40.8V4.8C40.8 30 22 46 0 48C-22 46 -40.8 30 -40.8 4.8Z"/>',
+    kreis: '<circle r="45.6"/>',
+    raute: `<polygon points="${pt([[0, -1], [0.85, 0], [0, 1], [-0.85, 0]])}"/>`,
+    sechseck: `<polygon points="${pt(ring(6, 0.95, -Math.PI / 2))}"/>`,
+    wimpel: `<polygon points="${pt([[-0.8, -0.9], [0.8, -0.9], [0.8, 0.9], [0, 0.45], [-0.8, 0.9]])}"/>`,
+  };
+  const SHAPE_ALIAS = { rund: "kreis" };
+  function symbol(y, col) {
+    const P = (xy) => `<polygon points="${pt(xy, 48, -7.2)}" fill="${col}"/>`;
+    const star = ring(10, 0.55, -Math.PI / 2).map(([x, yy], i) => (i % 2 ? [x * 0.45, yy * 0.45] : [x, yy]));
+    const wave = Array.from({ length: 17 }, (_, i) => [-0.55 + 1.1 * (i / 16), Math.sin((i / 16) * Math.PI * 3) * 0.18]);
+    const sym = {
+      ball: `<circle cy="-7.2" r="20" fill="${col}"/>`,
+      schlaeger: `<circle cy="-13" r="17.3" fill="${col}"/><path d="M0 2.4V22.6" stroke="${col}" stroke-width="9" stroke-linecap="round"/>`,
+      stern: P(star),
+      krone: P([[-0.5, 0.35], [-0.5, -0.3], [-0.25, 0], [0, -0.45], [0.25, 0], [0.5, -0.3], [0.5, 0.35]]),
+      blitz: P([[0.12, -0.6], [-0.32, 0.08], [-0.02, 0.08], [-0.14, 0.6], [0.32, -0.1], [0.02, -0.1]]),
+      netz: `<g stroke="${col}" fill="none" stroke-width="5.8"><rect x="-26.4" y="-16.8" width="52.8" height="19.2"/><path d="M-13.2 -16.8v19.2M0 -16.8v19.2M13.2 -16.8v19.2M-26.4 -7.2h52.8" stroke-width="3.5"/></g>`,
+      herz: `<g fill="${col}"><circle cx="-9.6" cy="-13" r="11.5"/><circle cx="9.6" cy="-13" r="11.5"/></g>` + P([[-0.43, -0.04], [0.43, -0.04], [0, 0.5]]),
+      flamme: P([[0, -0.6], [0.35, 0.05], [0.25, 0.45], [0, 0.55], [-0.25, 0.45], [-0.35, 0.05], [-0.08, -0.15]]),
+      pfeil: P([[0, -0.6], [0.45, -0.05], [0.16, -0.05], [0.16, 0.55], [-0.16, 0.55], [-0.16, -0.05], [-0.45, -0.05]]),
+      welle: `<polyline points="${pt(wave, 48, -7.2)}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round"/>`,
+    };
+    return sym[y] || sym.ball;
+  }
+  function lum(hex) {
+    let h = hex.slice(1);
+    if (h.length === 3) h = h.replace(/./g, "$&$&");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  let crestId = 0;
+  function crest(c, small = false) {
+    const cr = c.crest && typeof c.crest === "object" ? c.crest : {};
+    const shape = SHAPES[SHAPE_ALIAS[cr.shape] || cr.shape] || SHAPES.schild;
+    const c1 = color(cr.c1, "#2a5bd7");
+    let c2 = color(cr.c2, "#d63b3b");
+    if (c1.toLowerCase() === c2.toLowerCase()) c2 = lum(c1) < 0.5 ? "#ffffff" : "#1a1a1a";
+    const id = `cr${++crestId}`;
+    return `<svg class="crest${small ? " crest--small" : ""}" viewBox="-52 -52 104 104" aria-hidden="true">`
+      + `<defs><clipPath id="${id}">${shape}</clipPath></defs>`
+      + `<g fill="${c1}">${shape}</g>`
+      + `<polygon clip-path="url(#${id})" points="-57.6,7.2 57.6,-16.8 57.6,57.6 -57.6,57.6" fill="${c2}" fill-opacity=".9"/>`
+      + `<g fill="none" stroke="#6B4226" stroke-width="5" stroke-linejoin="round">${shape}</g>`
+      + symbol(cr.symbol, lum(c1) < 0.55 ? "#ffffff" : "#1a1a1f") + `</svg>`;
   }
   function soon(title, text, extra = "") {
     return `<div class="rk-empty panel"><div class="rk-empty__ball" aria-hidden="true"></div><h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}</div>`;
@@ -169,21 +214,27 @@
         + `<span class="rk-rank">${c.rank}</span>${crest(c)}`
         + `<div class="club__body"><h3>${esc(c.name)} ${tag(c.tag)}</h3>`
         + `<p class="club__meta">${badge(c.league, clubLeagues)}<span>${c.members}/${c.max} ${T.members}</span>`
-        + `${c.region ? `<span>${esc(c.region)}</span>` : ""}<span>${c.type === "2er" ? T.team2 : T.team4}</span>`
+        + `${c.region ? `<span>${esc(REGIONS[c.region] || c.region)}</span>` : ""}<span>${c.type === "2er" ? T.team2 : T.team4}</span>`
         + `<span class="club__open${c.open ? "" : " is-ask"}">${c.open ? T.open : T.ask}</span>${c.founded ? `<span>${T.founded} ${c.founded}</span>` : ""}</p>`
         + `${c.labels.length ? `<div class="rk-labels">${c.labels.map((l) => `<span>${esc(LABELS[l] || l)}</span>`).join("")}</div>` : ""}</div>`
-        + `${c.badges.length ? `<div class="club__badges" title="${esc(c.badges.join(", "))}">${c.badges.slice(0, 6).map((b) => esc(BADGES[b] || "🏅")).join("")}</div>` : ""}`
+        + `${c.badges.length ? `<div class="club__badges">${c.badges.slice(0, 6).map((b) => `<span title="${esc((BADGES[b] || ["", b])[1])}">${(BADGES[b] || ["🏅"])[0]}</span>`).join("")}</div>` : ""}`
         + `</li>`).join("") + `</ol>`;
     return html;
   }
 
+  function weekLabel(w) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(w || ""));
+    if (m) return `<small>${en ? `Week of ${+m[3]} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1]}` : `Woche ab ${m[3]}.${m[2]}.`}</small>`;
+    return num(w) > 0 ? `<small>${T.week} ${num(w)}</small>` : "";
+  }
   function viewLeague() {
     const { tables, clubLeagues } = state;
     const type = state.teamType;
-    const groups = tables ? list(tables[type]) : [];
+    const filled = (t) => (tables ? list(tables[t]).filter((g) => g && list(g.teams).length) : []);
+    const groups = filled(type);
     const switcher = `<div class="rk-filter" role="group">${[["4er", T.team4, T.lineup4], ["2er", T.team2, T.lineup2]]
       .map(([id, name, sub]) => `<button type="button" class="rk-chip${id === type ? " is-on" : ""}" data-t="${id}" aria-pressed="${id === type}">${esc(name)} <small>${esc(sub)}</small></button>`).join("")}</div>`;
-    if (!tables) {
+    if (!filled("4er").length && !filled("2er").length) {
       const ladder = `<div class="rk-ladder">${clubLeagues.map((l) => badge(l, clubLeagues)).join("")}</div><p class="rk-when">${T.schedule}</p>`;
       return soon(T.leagueTitle, T.leagueText, ladder);
     }
@@ -191,14 +242,14 @@
     const order = (g) => -clubLeagues.findIndex((l) => l.id === (findLeague(g.league, clubLeagues) || {}).id);
     const sorted = [...groups].sort((a, b) => order(a) - order(b) || num(a.group) - num(b.group));
     return `${switcher}<p class="rk-count">${T.schedule}</p><div class="rk-tables">` + sorted.map((g) => {
-      const l = findLeague(g.league, clubLeagues);
+      const l = findLeague(g.league, clubLeagues) || (g.league_name ? { id: g.league, name: g.league_name } : null);
       const teams = list(g.teams).map((t, i) => ({ ...t, pos: num(t.pos) || i + 1 })).sort((a, b) => a.pos - b.pos);
-      return `<section class="ltable panel"><h3>${badge(l, clubLeagues)} <span>${T.group} ${num(g.group) || 1}</span>${g.week ? `<small>${T.week} ${num(g.week)}</small>` : ""}</h3>`
+      return `<section class="ltable panel"><h3>${badge(l, clubLeagues)} <span>${T.group} ${num(g.group) || 1}</span>${weekLabel(g.week)}</h3>`
         + `<table><thead><tr><th>#</th><th>${T.team}</th><th>${T.pts}</th><th>${T.gms}</th></tr></thead><tbody>`
         + teams.map((t) => {
           const tr = t.trend === "up" ? `<span class="tr tr--up" title="${T.up}">▲</span>` : t.trend === "down" ? `<span class="tr tr--down" title="${T.down}">▼</span>` : "";
           return `<tr class="${t.trend === "up" ? "is-up" : t.trend === "down" ? "is-down" : ""}"><td>${num(t.pos)} ${tr}</td>`
-            + `<td>${tag(t.tag)} ${esc(String(t.club || "").slice(0, 48))} <small>${esc(T.teamNo(num(t.team_no) || 1))}</small></td>`
+            + `<td><span class="ltable__team">${t.crest ? crest(t, true) : ""}<span>${tag(t.tag)} ${esc(String(t.club || "").slice(0, 48))} <small>${esc(T.teamNo(num(t.team_no) || 1))}</small></span></span></td>`
             + `<td><b>${num(t.pts_w)}:${num(t.pts_l)}</b></td><td>${num(t.games_w)}:${num(t.games_l)}</td></tr>`;
         }).join("") + `</tbody></table></section>`;
     }).join("") + `</div>`;
@@ -217,11 +268,11 @@
   function demoData() {
     const names = ["Mia K.", "TopspinTom", "Jule", "Kaiser42", "Netzroller", "Lena B.", "Schnittmeister", "Ole", "Pingo", "Ballkönigin", "Ritter", "Smashi"];
     const clubs = [
-      { tag: "KLK", name: "TTC Kellerkinder Hintertupfingen", league: "bezirksliga", crest: { shape: "schild", c1: "#4FA6BF", c2: "#FFF4DE", symbol: "eule" }, labels: ["anfaenger", "feierabend"], badges: ["gruendung", "aufstieg", "staffelsieger"] },
-      { tag: "NRS", name: "SV Netzroller 08", league: "kreisliga", crest: { shape: "rund", c1: "#F0715A", c2: "#3B2616", symbol: "blitz" }, labels: ["ehrgeizig"], badges: ["gruendung"], open: false },
-      { tag: "PST", name: "Post SV Wasserturm", league: "bezirksliga", crest: { shape: "raute", c1: "#F5B83D", c2: "#6B4226", symbol: "krone" }, labels: ["familie", "spass", "deutsch"], badges: ["gruendung", "volle_halle"], team_type: "2er" },
-      { tag: "TSV", name: "TSV Blau-Weiß Dorf", league: "kreisklasse", crest: { shape: "wimpel", c1: "#3F5FD1", c2: "#FFFFFF", symbol: "schlaeger" }, labels: ["jugend", "wochenende"], badges: [] },
-    ].map((c, i) => ({ rank: i + 1, members: [18, 9, 26, 4][i], max_members: 30, region: "Europa", founded: 2026, ...c }));
+      { tag: "KLK", name: "TTC Kellerkinder Hintertupfingen", league: "bezirksliga", crest: { shape: "schild", c1: "#4FA6BF", c2: "#FFF4DE", symbol: "stern" }, labels: ["anfaenger", "feierabend"], badges: ["aufstieg", "meister"] },
+      { tag: "NRS", name: "SV Netzroller 08", league: "kreisliga", crest: { shape: "kreis", c1: "#F0715A", c2: "#3B2616", symbol: "blitz" }, labels: ["ehrgeizig"], badges: {}, open: false },
+      { tag: "PST", name: "Post SV Wasserturm", league: "bezirksliga", crest: { shape: "sechseck", c1: "#f2b705", c2: "#6B4226", symbol: "krone" }, labels: ["familie", "spass", "deutsch"], badges: ["bundesliga"], team_type: "2er" },
+      { tag: "TSV", name: "TSV Blau-Weiß Dorf", league: "kreisklasse", crest: { shape: "wimpel", c1: "#2a5bd7", c2: "#f5f5f0", symbol: "schlaeger" }, labels: ["jugend", "wochenende"], badges: [] },
+    ].map((c, i) => ({ rank: i + 1, members: [18, 9, 26, 4][i], max_members: 30, region: "eu", founded: 2026, ...c }));
     const player = (name, i) => {
       const games = i === 9 ? 4 : 40 - i * 3, wins = Math.round(games * (0.8 - i * 0.04)), c = clubs[i % 5];
       return { name, rrp: 1520 - i * 48, games, wins, losses: games - wins, provisional: games < 10, club: c ? { tag: c.tag, name: c.name } : null };
