@@ -529,14 +529,13 @@ html[lang="en"] .faq .ai summary::before { content: "AI"; }
 .rk-name strong { font-size: 18px; overflow-wrap: anywhere; }
 .rk-rrp { font: italic 900 20px/1 var(--head); }
 .rk-rrp i { margin-left: 2px; color: var(--soft); font-size: 14px; }
-.rk-games small { display: none; }
 .rk-wl .w { color: #3E7F2A; } .rk-wl .l { color: #C0473A; }
 .rk-prov {
   display: inline-block; padding: 0 8px; border: 2px dashed var(--soft); border-radius: 99px;
   font: 800 12px/1.5 var(--body); color: var(--soft); text-transform: uppercase; letter-spacing: .03em;
 }
 .rk-legend { margin: 16px 0 0; font-size: 14px; color: var(--soft); }
-/* Liga-Abzeichen: schräges Schild, Farbe steigt von Kreisliga (0) bis Bundesliga (5). */
+/* Liga-Abzeichen: schräges Schild, Farbe steigt von Kreisklasse (0) über Kreisliga (1) bis Bundesliga (6). */
 .lg {
   --lg: var(--faint); --lg-fg: var(--ink);
   display: inline-block; padding: 0 10px; background: var(--lg); color: var(--lg-fg);
@@ -547,7 +546,8 @@ html[lang="en"] .faq .ai summary::before { content: "AI"; }
 .lg--2 { --lg: var(--teal); --lg-fg: var(--white); }
 .lg--3 { --lg: #7B6CC4; --lg-fg: var(--white); }
 .lg--4 { --lg: var(--coral); --lg-fg: var(--white); }
-.lg--5 { --lg: var(--gold); box-shadow: 0 0 0 2px var(--gold), 2px 3px 0 var(--edge); }
+.lg--5 { --lg: var(--ink); --lg-fg: var(--gold); }
+.lg--6 { --lg: var(--gold); box-shadow: 0 0 0 2px var(--gold), 2px 3px 0 var(--edge); }
 .rk-empty { text-align: center; display: grid; justify-items: center; gap: 6px; padding: 36px 24px; }
 .rk-empty h2 { font-size: clamp(24px, 4vw, 32px); margin: 8px 0 0; }
 .rk-empty p { max-width: 32em; margin: 0; color: var(--soft); }
@@ -569,4 +569,67 @@ html[lang="en"] .faq .ai summary::before { content: "AI"; }
   .rk-wl { grid-area: w; font-size: 14px; }
   .rk-filter { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 8px; scrollbar-width: none; }
   .rk-chip { min-height: 44px; flex: none; }
+}
+
+/* Reiter Einzel | Doppel | Vereine | Vereinsliga */
+.rk-tabs { display: flex; gap: 6px; margin-bottom: 18px; border-bottom: 4px solid var(--edge); }
+.rk-tabs:empty { display: none; }
+.rk-tab {
+  flex: 1 1 0; min-height: 48px; padding: 6px 10px; border: 3px solid var(--edge); border-bottom: 0; border-radius: 14px 14px 0 0;
+  background: var(--paper); color: var(--soft); font: italic 800 17px/1.1 var(--head); cursor: pointer;
+}
+.rk-tab.is-on { background: var(--coral); color: var(--white); -webkit-text-stroke: .06em var(--edge); paint-order: stroke fill; }
+.rk-chip small { display: block; font-size: 12px; opacity: .8; }
+.rk-tag { color: var(--teal); font: italic 900 .9em/1 var(--head); white-space: nowrap; }
+.rk-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: inherit; }
+.rk-labels span { padding: 1px 10px; border: 2px solid var(--edge); border-radius: 99px; background: var(--paper2); font-size: 13px; }
+.rk-empty .rk-labels { justify-content: center; margin-top: 16px; }
+.rk-when { margin-top: 12px; font: italic 800 16px/1.4 var(--head); color: var(--ink); }
+.rk-search { display: block; margin-bottom: 12px; }
+.rk-search input {
+  width: 100%; min-height: 48px; padding: 8px 16px; border: 3px solid var(--edge); border-radius: 99px; background: var(--white);
+  font: 700 17px/1.2 var(--body); color: var(--ink);
+}
+/* Vereinskarten */
+.rk-clubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.club { display: grid; grid-template-columns: auto auto 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; }
+.club h3 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.club__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 6px 0 0; font-size: 14px; color: var(--soft); }
+.club__open { color: #3E7F2A; }
+.club__open.is-ask { color: var(--coral); }
+.club__badges { font-size: 20px; letter-spacing: 2px; }
+.crest {
+  --c1: var(--teal); --c2: var(--paper);
+  width: 52px; height: 58px; display: grid; place-items: center; font-size: 24px; line-height: 1;
+  background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%); border: 3px solid var(--edge);
+  border-radius: 6px 6px 50% 50% / 6px 6px 60% 60%; box-shadow: 2px 3px 0 var(--shade);
+}
+.crest span { filter: drop-shadow(0 1px 0 var(--white)); }
+.crest--rund { border-radius: 50%; height: 52px; }
+.crest--raute { transform: rotate(45deg) scale(.82); border-radius: 8px; height: 52px; }
+.crest--raute span { transform: rotate(-45deg); }
+.crest--wimpel { border-radius: 4px; clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%); border-width: 0; box-shadow: none; }
+/* Vereinsliga-Tabellen */
+.rk-tables { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.ltable { padding: 16px; }
+.ltable h3 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 18px; margin: 0 0 10px; }
+.ltable h3 small { margin-left: auto; color: var(--soft); font-size: 13px; }
+.ltable table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ltable th { text-align: left; font: italic 800 12px/1.6 var(--head); color: var(--soft); text-transform: uppercase; }
+.ltable td, .ltable th { padding: 6px 4px; border-bottom: 2px dashed var(--faint); vertical-align: middle; }
+.ltable tr:last-child td { border-bottom: 0; }
+.ltable td:nth-child(n+3), .ltable th:nth-child(n+3) { text-align: right; white-space: nowrap; }
+.ltable td small { display: block; color: var(--soft); font-size: 12px; }
+.ltable tr.is-up td { background: rgba(111, 174, 78, .14); }
+.ltable tr.is-down td { background: rgba(240, 113, 90, .12); }
+.tr { font-size: 11px; } .tr--up { color: #3E7F2A; } .tr--down { color: #C0473A; }
+@media (max-width: 620px) {
+  .rk-tabs { gap: 4px; margin-inline: calc(-1 * var(--gutter)); padding-inline: 8px; }
+  .rk-tab { font-size: 14px; padding: 6px 4px; min-height: 44px; }
+  .club { grid-template-columns: auto 1fr; grid-template-areas: "c b" "r b"; gap: 4px 12px; padding: 12px; }
+  .club .crest { grid-area: c; }
+  .club .rk-rank { grid-area: r; justify-self: center; }
+  .club__body { grid-area: b; }
+  .club__badges { grid-column: 1 / -1; }
+  .club h3 { font-size: 17px; }
 }
