@@ -162,7 +162,7 @@
       + symbol(cr.symbol, lum(c1) < 0.55 ? "#ffffff" : "#1a1a1f") + `</svg>`;
   }
   function soon(title, text, extra = "") {
-    return `<div class="rk-empty panel"><div class="rk-empty__ball" aria-hidden="true"></div><h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}</div>`;
+    return `<div class="rk-empty panel"><div class="rk-empty__ball" aria-hidden="true"></div><span class="cs-stamp cs-stamp--small">Coming soon</span><h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}</div>`;
   }
   function chips(kind, items, total) {
     const cur = state.filter[kind];

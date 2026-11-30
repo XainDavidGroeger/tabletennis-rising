@@ -640,3 +640,11 @@ html[lang="en"] .faq .ai summary::before { content: "AI"; }
 .multi__btn { align-self: flex-start; margin-top: auto; }
 .multi__card .chips { margin-bottom: 18px; }
 @media (max-width: 760px) { .multi { grid-template-columns: 1fr; } .multi__btn { align-self: stretch; text-align: center; } }
+
+/* Coming soon (alles rund ums Online-Spiel) */
+.cs-stamp {
+  display: inline-block; margin: 14px 0 0; padding: 2px 14px;
+  background: var(--coral); color: var(--white); border: 2px solid var(--edge); transform: skewX(-14deg);
+  font: italic 800 15px/1.5 var(--head); letter-spacing: .02em; box-shadow: 3px 4px 0 var(--shade);
+}
+.cs-stamp--small { margin: 0 0 10px; font-size: 13px; }
