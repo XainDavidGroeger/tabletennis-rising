@@ -25,8 +25,8 @@ Entstehung
 Story, Dialoge, Spieldesign und Code sind von David. Grafik und Musik entstehen mit KI-Werkzeugen, er wählt aus, bessert nach und baut alles ins Spiel ein.
 
 Links
-Website:    https://xaindavidgroeger.github.io/tabletennis-rising/
-Pressekit:  https://xaindavidgroeger.github.io/tabletennis-rising/presse/
+Website:    https://rising-spin.com/
+Pressekit:  https://rising-spin.com/presse/
 Trailer:    https://www.youtube.com/watch?v=Lw8Z7212lfw
 App Store:  https://apps.apple.com/de/app/rising-spin/id6830364220
 

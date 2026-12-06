@@ -4,4 +4,4 @@ Disallow: /f2/
 Disallow: /e1/
 Disallow: /flyer/
 
-Sitemap: https://xaindavidgroeger.github.io/tabletennis-rising/sitemap.xml
+Sitemap: https://rising-spin.com/sitemap.xml

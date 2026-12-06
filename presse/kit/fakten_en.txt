@@ -25,8 +25,8 @@ How it is made
 Story, dialogue, game design and code are by David. Art and music are made with AI tools; he picks, edits and builds everything into the game.
 
 Links
-Website:     https://xaindavidgroeger.github.io/tabletennis-rising/en/
-Press kit:   https://xaindavidgroeger.github.io/tabletennis-rising/en/press/
+Website:     https://rising-spin.com/en/
+Press kit:   https://rising-spin.com/en/press/
 Trailer:     https://www.youtube.com/watch?v=Lw8Z7212lfw
 App Store:   https://apps.apple.com/app/rising-spin/id6830364220
 
