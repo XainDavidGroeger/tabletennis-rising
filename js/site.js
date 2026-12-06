@@ -1,7 +1,7 @@
 // Links und Zähler an EINER Stelle. Leere Werte = Knopf zeigt „bald“ und ist nicht klickbar.
 const LINKS = {
   steam: "",       // PC folgt 2027. Dann z. B. "https://store.steampowered.com/app/1234560/Rising_Spin/"
-  android: "",     // Google-Play-Link, sobald die Seite öffentlich ist: "https://play.google.com/store/apps/details?id=de.davidgroeger.risingspin"
+  android: "https://play.google.com/store/apps/details?id=de.davidgroeger.risingspin", // seit 06.12. öffentlich (Vorregistrierung), Start 15.12.2026
   appstore: "https://apps.apple.com/app/rising-spin/id6830364220", // seit 24.11. öffentlich (Vorbestellung), Start 15.12.2026
   appstorePt: "",  // Anbieter-Token (pt=) aus App Store Connect für Kampagnenlinks
   discord: "https://discord.gg/ZTBFkWCBxx",     // Einladungslink ohne Ablauf, z. B. "https://discord.gg/xxxx"
