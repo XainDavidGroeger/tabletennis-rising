@@ -2,84 +2,98 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://rising-spin.com/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/en/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/presse/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/presse/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/press/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/press/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/en/press/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/presse/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/press/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/press/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/presse/berichte/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/presse/berichte/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/press/coverage/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/press/coverage/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/en/press/coverage/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/presse/berichte/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/press/coverage/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/press/coverage/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/links/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/links/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/links/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/links/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/en/links/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/links/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/links/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/links/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/rangliste/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/rangliste/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/leaderboard/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/leaderboard/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/en/leaderboard/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/rangliste/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/leaderboard/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/leaderboard/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/tester/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/tester/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/tester/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/tester/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/en/tester/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/tester/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/tester/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/tester/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/app-datenschutz/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/app-datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/app-datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/app-datenschutz/"/>
   </url>
   <url>
     <loc>https://rising-spin.com/en/app-datenschutz/</loc>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://rising-spin.com/app-datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rising-spin.com/en/app-datenschutz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rising-spin.com/en/app-datenschutz/"/>
