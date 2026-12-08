@@ -102,7 +102,7 @@ function initPlayer() {
   if (!box) return;
   const en = document.documentElement.lang === "en";
   const facade = (poster) => {
-    box.innerHTML = `<button class="yt" type="button" aria-label="${en ? "Play trailer (loads YouTube)" : "Trailer abspielen (lädt YouTube)"}">`
+    box.innerHTML = `<button class="yt" type="button" aria-label="${en ? "Play trailer, plays on YouTube" : "Trailer abspielen, läuft über YouTube"}">`
       + `<img src="${poster}" alt="" loading="lazy"><span class="yt__play" aria-hidden="true"></span>`
       + `<span class="yt__note">${en ? "Plays on YouTube" : "Läuft über YouTube"}</span></button>`;
     box.querySelector(".yt").addEventListener("click", youtube);
