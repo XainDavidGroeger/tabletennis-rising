@@ -15,7 +15,7 @@ const LINKS = {
   testerOptin: "",   // Opt-in-Link des geschlossenen Tests aus der Play Console, z. B. "https://play.google.com/apps/testing/<paket>"
   discordTester: "https://discord.gg/ZTBFkWCBxx", // Einladung direkt in #android-tester (sonst wie discord)
   trailer: "Lw8Z7212lfw", // YouTube-ID des Gameplay-Trailers (lädt erst nach Klick, über youtube-nocookie.com)
-  goatcounter: "", // z. B. "rising-spin" → zählt über https://rising-spin.goatcounter.com
+  goatcounter: "rising-spin", // seit 14.12.2026, Konto bei goatcounter.com, z. B. "rising-spin" → zählt über https://rising-spin.goatcounter.com
 };
 
 // Strich-Symbole (24er-Raster, currentColor), damit sie zur Schrift passen.
