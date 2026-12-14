@@ -156,6 +156,29 @@ function initCounter() {
   document.head.append(s);
 }
 
+// Klicks auf Store-/Kanal-Knöpfe als GoatCounter-Ereignis zählen, z. B. "klick-appstore-meta".
+// Quelle = utm_source (Anzeigen/QR) oder Herkunftsseite, sonst "direkt".
+function initClickEvents(utm) {
+  if (!LINKS.goatcounter) return;
+  let src = utm.utm_source || "";
+  if (!src && document.referrer) {
+    try {
+      const h = new URL(document.referrer).hostname.replace(/^www\./, "");
+      if (h !== location.hostname) src = h;
+    } catch (e) { /* ungültige Herkunft ignorieren */ }
+  }
+  src = (src || "direkt").toLowerCase().replace(/[^a-z0-9.]+/g, "-").slice(0, 30);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-link]");
+    if (!a || !a.href || !window.goatcounter || !window.goatcounter.count) return;
+    window.goatcounter.count({
+      path: `klick-${a.dataset.link}-${src}`,
+      title: `${a.dataset.link} (${src}${utm.utm_campaign ? ", " + utm.utm_campaign : ""})`,
+      event: true,
+    });
+  });
+}
+
 const utm = readUtm();
 initSocial();
 initLinks(utm);
@@ -163,4 +186,5 @@ initPlayer();
 initLightbox();
 initMenu();
 initCounter();
+initClickEvents(utm);
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
