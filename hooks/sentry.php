@@ -34,6 +34,13 @@ if (!is_array($p) || strlen($raw) > 2000000) {
     rs_out(400, 'payload');
 }
 
+// Format der Sentry-Integration (Alarm-Aktion): {action, data: {event: {...}, triggered_rule}}
+if (isset($p['data']['event']) && is_array($p['data']['event'])) {
+    $ev = $p['data']['event'];
+    $ids = ['4512619560894544' => 'rising-spin-app', '4512516527685712' => 'rising-spin-server'];
+    $p = ['project_slug' => $ids[(string) ($ev['project'] ?? '')] ?? '', 'level' => $ev['level'] ?? null,
+        'culprit' => $ev['culprit'] ?? null, 'url' => $ev['web_url'] ?? null, 'event' => $ev];
+}
 $project = (string) ($p['project_slug'] ?? $p['project'] ?? '');
 if (strpos($project, 'rising-spin') !== 0) {
     rs_out(200, 'fremdes projekt');
