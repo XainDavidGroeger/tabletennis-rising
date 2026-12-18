@@ -52,6 +52,7 @@
     <h2>3. In-app purchase (full version)</h2>
     <p>You buy the full version inside the app. The purchase runs entirely through Google Play (Android) or the App Store (iPhone, iPad). Payment, account and payment details are handled only by Google or Apple; we never see them. The app uses no server of its own for the purchase.</p>
     <p>For this the app connects to Google Play or the App Store: at launch, to check the price and whether you own the full version (so a purchase survives a reinstall), when you tap buy or “Restore Purchases”, and to confirm a purchase. The app only learns whether you own the full version, and on Google Play it receives a purchase token that it sends back to Google to confirm the purchase. On your device it only stores “purchased yes/no”.</p>
+    <p>Google or Apple also notify us automatically when a purchase or refund happens (product, time, for Apple also price and country, plus a purchase identifier, but no name, email or payment details). Our web server at domainfactory only uses this notification to alert us with a push message via the ntfy service (ntfy.sh). Only product, price, country and time are passed on, never the purchase identifier. The notification is not stored.</p>
     <p>The privacy policies of Google (<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>) and Apple (<a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>) apply to the purchase.</p>
 
     <h2>4. Achievements (Google Play Games and Game Center)</h2>

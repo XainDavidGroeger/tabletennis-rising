@@ -18,3 +18,12 @@ Statische Seite für „Rising Spin“. Konzept, Kosten und Livegang-Schritte: [
 | `impressum/` | Impressum (ausgefüllt) |
 | `css/site.css` | Design „Goldene Stunde“ aus `scripts/ui_style.gd` |
 | `img/`, `fonts/`, `video/` | erzeugt von `tools/website_assets.py` |
+
+## Kauf-Push (`hooks/kauf.php`)
+
+Meldet Käufe/Erstattungen der Vollversion per ntfy aufs Handy. Geheimnisse liegen nur auf dem Server in `~/rs-kauf/config.php` (außerhalb von `public_html`, sonst löscht der rsync-Deploy sie):
+`<?php return ['token' => '…', 'ntfy_topic' => '…'];`
+
+- Google Play: Pub/Sub-Push-Abo auf `https://rising-spin.com/hooks/kauf.php?k=<token>&q=google`
+- Apple: Server Notifications V2, Production- und Sandbox-URL `https://rising-spin.com/hooks/kauf.php?k=<token>&q=apple`
+- Apple-Signatur wird geprüft (x5c-Kette bis Apple Root CA G3), Google über den Token. Gespeichert werden nur Hashes der letzten 500 Meldungs-IDs (`~/rs-kauf/gesehen.txt`).
